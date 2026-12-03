@@ -1,0 +1,17 @@
+{
+  "name": "hotel-rate-comparator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hotel search that compares rates from two suppliers, orchestrated with Temporal workflows",
+  "workspaces": [
+    "backend"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "api": "npm run dev:api -w backend",
+    "typecheck": "npm run typecheck -w backend",
+    "test": "npm test -w backend"
+  }
+}
