@@ -15,11 +15,25 @@ export interface Hotel {
   price: number;
 }
 
+export interface SearchParams {
+  city: string;
+  /** ISO date, YYYY-MM-DD */
+  checkIn: string;
+  /** ISO date, YYYY-MM-DD */
+  checkOut: string;
+}
+
 /**
  * Behaviours the mock suppliers can simulate. `normal` is what a healthy supplier does.
  */
 export const SUPPLIER_BEHAVIORS = ['normal', 'delay', 'timeout', 'empty', 'error', 'flaky', 'random'] as const;
 export type SupplierBehavior = (typeof SUPPLIER_BEHAVIORS)[number];
+
+/** Input for a single supplier activity call. */
+export interface SupplierRequest extends SearchParams {
+  /** Ask the mock supplier to simulate a specific behaviour (demo/testing aid). */
+  behavior?: SupplierBehavior;
+}
 
 /** A hotel together with the supplier offering that price. */
 export interface HotelOffer extends Hotel {
