@@ -4,16 +4,27 @@
   "private": true,
   "description": "Hotel search that compares rates from two suppliers, orchestrated with Temporal workflows",
   "workspaces": [
-    "backend"
+    "backend",
+    "frontend"
   ],
   "engines": {
     "node": ">=20.19"
   },
   "scripts": {
-    "api": "npm run dev:api -w backend",
-    "typecheck": "npm run typecheck -w backend",
-    "test": "npm test -w backend",
     "temporal": "temporal server start-dev",
-    "worker": "npm run dev:worker -w backend"
+    "api": "npm run dev:api -w backend",
+    "worker": "npm run dev:worker -w backend",
+    "web": "npm run dev -w frontend",
+    "dev": "concurrently -k -n api,worker,web -c blue,magenta,green \"npm:api\" \"npm:worker\" \"npm:web\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start:api": "npm run start:api -w backend",
+    "start:worker": "npm run start:worker -w backend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "test": "npm test -w backend && npm test -w frontend",
+    "test:backend": "npm test -w backend",
+    "test:frontend": "npm test -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
