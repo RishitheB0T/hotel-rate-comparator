@@ -76,3 +76,19 @@ export type HotelSearchResult =
       message: string;
       suppliers: SupplierSummary[];
     };
+
+export type SimulationOptions = Partial<Record<SupplierId, SupplierBehavior>>;
+
+/** Input of the hotel search workflow. */
+export interface HotelSearchInput extends SearchParams {
+  /** Ask the mock suppliers to simulate a specific behaviour. */
+  simulate?: SimulationOptions;
+  /** How long to wait for each supplier (including retries). Defaults to 5000ms. */
+  supplierTimeoutMs?: number;
+}
+
+/** Live view of a running search, returned by the workflow's `progress` query. */
+export interface SearchProgress {
+  suppliers: Record<SupplierId, SupplierStatus | 'pending'>;
+  done: boolean;
+}

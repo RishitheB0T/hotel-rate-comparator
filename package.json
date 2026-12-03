@@ -12,6 +12,8 @@
   "scripts": {
     "api": "npm run dev:api -w backend",
     "typecheck": "npm run typecheck -w backend",
-    "test": "npm test -w backend"
+    "test": "npm test -w backend",
+    "temporal": "temporal server start-dev",
+    "worker": "npm run dev:worker -w backend"
   }
 }

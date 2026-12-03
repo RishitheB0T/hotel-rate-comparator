@@ -21,3 +21,8 @@ export const SUPPLIER_RETRY_POLICY: RetryPolicy = {
 
 /** Never wait longer than this for a supplier's Retry-After hint; the 5s budget would run out. */
 export const MAX_RETRY_AFTER_MS = 2_000;
+
+/** Fails the whole search when neither supplier gave us an answer. */
+export const ALL_SUPPLIERS_FAILED = 'AllSuppliersFailed';
+
+export const workflowIdFor = (searchId: string): string => `hotel-search-${searchId}`;
