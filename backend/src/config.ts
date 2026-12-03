@@ -15,6 +15,8 @@ export const config = {
   },
   /** Where the worker's activities reach the (mock) supplier APIs. */
   supplierBaseUrl: env.SUPPLIER_BASE_URL ?? `http://localhost:${env.PORT ?? 4000}`,
+  /** Allow API callers to pass `simulate` to force supplier behaviours (demo/testing aid). */
+  allowSimulation: env.ALLOW_SIMULATION !== 'false',
   suppliers: {
     A: { defaultBehavior: supplierBehavior(env.SUPPLIER_A_BEHAVIOR) },
     B: { defaultBehavior: supplierBehavior(env.SUPPLIER_B_BEHAVIOR) },
