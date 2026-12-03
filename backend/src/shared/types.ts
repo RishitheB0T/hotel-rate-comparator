@@ -20,3 +20,45 @@ export interface Hotel {
  */
 export const SUPPLIER_BEHAVIORS = ['normal', 'delay', 'timeout', 'empty', 'error', 'flaky', 'random'] as const;
 export type SupplierBehavior = (typeof SUPPLIER_BEHAVIORS)[number];
+
+/** A hotel together with the supplier offering that price. */
+export interface HotelOffer extends Hotel {
+  supplier: SupplierId;
+  /**
+   * How much cheaper this offer is than the other supplier's price for the same hotel.
+   * Only set when the other supplier also offered this hotel (0 on a tie).
+   */
+  savings?: number;
+}
+
+export type SupplierStatus = 'ok' | 'empty' | 'failed' | 'timeout';
+
+/** What happened when we asked one supplier. */
+export interface SupplierOutcome {
+  supplier: SupplierId;
+  status: SupplierStatus;
+  hotels: Hotel[];
+  error?: string;
+}
+
+export interface SupplierSummary {
+  supplier: SupplierId;
+  status: SupplierStatus;
+  hotelCount: number;
+  error?: string;
+}
+
+export type HotelSearchResult =
+  | {
+      status: 'found';
+      /** The cheapest offer across both suppliers. */
+      best: HotelOffer;
+      /** Every hotel at its cheapest price, sorted from cheapest to most expensive. */
+      offers: HotelOffer[];
+      suppliers: SupplierSummary[];
+    }
+  | {
+      status: 'no_hotels';
+      message: string;
+      suppliers: SupplierSummary[];
+    };
